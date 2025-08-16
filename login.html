@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>Trang Đăng Nhập Hiện Đại</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap");
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Montserrat", sans-serif;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        min-height: 100vh;
+        background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+        background-size: 400% 400%;
+        animation: gradientAnimation 15s ease infinite;
+      }
+      @keyframes gradientAnimation {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .container {
+        background-color: #fff;
+        border-radius: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+        position: relative;
+        overflow: hidden;
+        width: 768px;
+        max-width: 100%;
+        min-height: 520px;
+      }
+      .container p {
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.3px;
+        margin: 20px 0;
+      }
+      .container span {
+        font-size: 12px;
+      }
+      .container a {
+        color: #333;
+        font-size: 13px;
+        text-decoration: none;
+        margin: 15px 0 10px;
+      }
+      .container button {
+        background-color: #512da8;
+        color: #fff;
+        font-size: 12px;
+        padding: 10px 45px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+      .container button.hidden {
+        background-color: transparent;
+        border-color: #fff;
+      }
+      .container form {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 0 40px;
+        height: 100%;
+      }
+      .container input {
+        background-color: #eee;
+        border: none;
+        margin: 8px 0;
+        padding: 10px 15px;
+        font-size: 13px;
+        border-radius: 8px;
+        width: 100%;
+        outline: none;
+      }
+      .form-container {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        transition: all 0.6s ease-in-out;
+      }
+      .sign-in {
+        left: 0;
+        width: 50%;
+        z-index: 2;
+      }
+      .container.active .sign-in {
+        transform: translateX(100%);
+      }
+      .sign-up {
+        left: 0;
+        width: 50%;
+        opacity: 0;
+        z-index: 1;
+      }
+      .container.active .sign-up {
+        transform: translateX(100%);
+        opacity: 1;
+        z-index: 5;
+        animation: move 0.6s;
+      }
+      @keyframes move {
+        0%,
+        49.99% {
+          opacity: 0;
+          z-index: 1;
+        }
+        50%,
+        100% {
+          opacity: 1;
+          z-index: 5;
+        }
+      }
+      .social-icons {
+        margin: 10px 0;
+      }
+      .social-icons a {
+        border: 1px solid #ccc;
+        border-radius: 20%;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 3px;
+        width: 40px;
+        height: 40px;
+      }
+      .toggle-container {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 50%;
+        height: 100%;
+        overflow: hidden;
+        transition: all 0.6s ease-in-out;
+        border-radius: 150px 0 0 100px;
+        z-index: 1000;
+      }
+      .container.active .toggle-container {
+        transform: translateX(-100%);
+        border-radius: 0 150px 100px 0;
+      }
+      .toggle {
+        background-color: #512da8;
+        height: 100%;
+        background: linear-gradient(to right, #5c6bc0, #512da8);
+        color: #fff;
+        position: relative;
+        left: -100%;
+        height: 100%;
+        width: 200%;
+        transform: translateX(0);
+        transition: all 0.6s ease-in-out;
+      }
+      .container.active .toggle {
+        transform: translateX(50%);
+      }
+      .toggle-panel {
+        position: absolute;
+        width: 50%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 0 30px;
+        text-align: center;
+        top: 0;
+        transform: translateX(0);
+        transition: all 0.6s ease-in-out;
+      }
+      .toggle-left {
+        transform: translateX(-200%);
+      }
+      .container.active .toggle-left {
+        transform: translateX(0);
+      }
+      .toggle-right {
+        right: 0;
+        transform: translateX(0);
+      }
+      .container.active .toggle-right {
+        transform: translateX(200%);
+      }
+      #message-box {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 25px;
+        border-radius: 8px;
+        color: white;
+        font-weight: bold;
+        z-index: 9999;
+        display: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+      #message-box.success {
+        background-color: #28a745;
+      }
+      #message-box.error {
+        background-color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="container">
+      <!-- Form Đăng Ký -->
+      <div class="form-container sign-up">
+        <form id="register-form">
+          <h1>Tạo Tài Khoản</h1>
+          <div class="social-icons">
+            <!-- Nút đăng nhập Google cho form đăng ký -->
+            <div
+              id="g_id_onload_signup"
+              data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+              data-context="signup"
+              data-ux_mode="popup"
+              data-callback="handleCredentialResponse"
+              data-auto_prompt="false"
+            ></div>
+            <div
+              class="g_id_signin"
+              data-type="icon"
+              data-shape="circle"
+              data-theme="outline"
+              data-text="signup_with"
+              data-size="large"
+            ></div>
+          </div>
+          <span>hoặc sử dụng email của bạn để đăng ký</span>
+          <input
+            type="text"
+            id="reg-username"
+            placeholder="Tên hiển thị"
+            required
+          />
+          <input type="email" id="reg-email" placeholder="Email" required />
+          <input
+            type="password"
+            id="reg-password"
+            placeholder="Mật khẩu"
+            required
+          />
+          <button type="submit">Đăng Ký</button>
+        </form>
+      </div>
+      <!-- Form Đăng Nhập -->
+      <div class="form-container sign-in">
+        <form id="login-form">
+          <h1>Đăng Nhập</h1>
+          <div class="social-icons">
+            <!-- Nút đăng nhập Google cho form đăng nhập -->
+            <div
+              id="g_id_onload_signin"
+              data-client_id="359227934987-7pl8fm1tf1r6b3r4v77dppj1pvtiehpl.apps.googleusercontent.com"
+              data-context="signin"
+              data-ux_mode="popup"
+              data-callback="handleCredentialResponse"
+              data-auto_prompt="false"
+            ></div>
+            <div
+              class="g_id_signin"
+              data-type="icon"
+              data-shape="circle"
+              data-theme="outline"
+              data-text="signin_with"
+              data-size="large"
+            ></div>
+          </div>
+          <span>hoặc sử dụng email và mật khẩu của bạn</span>
+          <input type="email" id="log-email" placeholder="Email" required />
+          <input
+            type="password"
+            id="log-password"
+            placeholder="Mật khẩu"
+            required
+          />
+          <a href="#">Quên mật khẩu?</a>
+          <button>Đăng Nhập</button>
+        </form>
+      </div>
+      <!-- Phần Giao diện Chuyển đổi -->
+      <div class="toggle-container">
+        <div class="toggle">
+          <div class="toggle-panel toggle-left">
+            <h1>Chào mừng trở lại!</h1>
+            <p>Đăng nhập để tiếp tục sử dụng các tính năng của trang web</p>
+            <button class="hidden" id="login">Đăng Nhập</button>
+          </div>
+          <div class="toggle-panel toggle-right">
+            <h1>Xin chào!</h1>
+            <p>Đăng ký tài khoản mới để trải nghiệm đầy đủ các tính năng</p>
+            <button class="hidden" id="register">Đăng Ký</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Hộp thông báo -->
+    <div id="message-box"></div>
+
+    <!-- Tải thư viện của Google -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <script>
+      // --- URL CỦA BACKEND ---
+      // !!! ĐÃ SỬA LẠI CỔNG (PORT) CHO ĐÚNG VỚI SERVER PYTHON !!!
+      const backendUrl = "http://127.0.0.1:5000";
+
+      // --- LẤY CÁC THÀNH PHẦN DOM ---
+      const container = document.getElementById("container");
+      const registerBtn = document.getElementById("register");
+      const loginBtn = document.getElementById("login");
+      const registerForm = document.getElementById("register-form");
+      const loginForm = document.getElementById("login-form");
+      const messageBox = document.getElementById("message-box");
+
+      // --- HÀM HIỂN THỊ THÔNG BÁO ---
+      function showMessage(message, type = "error") {
+        messageBox.textContent = message;
+        messageBox.className = type; // 'success' hoặc 'error'
+        messageBox.style.display = "block";
+        setTimeout(() => {
+          messageBox.style.display = "none";
+        }, 4000);
+      }
+
+      // --- LOGIC CHUYỂN ĐỔI FORM ---
+      registerBtn.addEventListener("click", () =>
+        container.classList.add("active")
+      );
+      loginBtn.addEventListener("click", () =>
+        container.classList.remove("active")
+      );
+
+      // --- XỬ LÝ FORM ĐĂNG KÝ THÔNG THƯỜNG ---
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const username = document.getElementById("reg-username").value;
+        const email = document.getElementById("reg-email").value;
+        const password = document.getElementById("reg-password").value;
+
+        try {
+          const response = await fetch(`${backendUrl}/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, email, password }),
+          });
+          const data = await response.json();
+          if (response.ok) {
+            showMessage(data.message, "success");
+            registerForm.reset();
+            container.classList.remove("active"); // Chuyển về form đăng nhập
+          } else {
+            showMessage(data.message, "error");
+          }
+        } catch (error) {
+          showMessage("Lỗi kết nối đến máy chủ!", "error");
+        }
+      });
+
+      // --- XỬ LÝ FORM ĐĂNG NHẬP THÔNG THƯỜNG ---
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("log-email").value;
+        const password = document.getElementById("log-password").value;
+
+        try {
+          const response = await fetch(`${backendUrl}/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await response.json();
+          if (response.ok) {
+            showMessage(data.message, "success");
+            // Ở đây bạn có thể chuyển hướng người dùng đến trang dashboard
+            // ví dụ: window.location.href = '/dashboard.html';
+          } else {
+            showMessage(data.message, "error");
+          }
+        } catch (error) {
+          showMessage("Lỗi kết nối đến máy chủ!", "error");
+        }
+      });
+
+      // --- HÀM XỬ LÝ ĐĂNG NHẬP GOOGLE ---
+      // Hàm này sẽ được Google gọi sau khi người dùng đăng nhập thành công
+      async function handleCredentialResponse(response) {
+        try {
+          const backendResponse = await fetch(`${backendUrl}/login-google`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token: response.credential }),
+          });
+          const data = await backendResponse.json();
+          if (backendResponse.ok) {
+            showMessage(data.message, "success");
+            // Chuyển hướng sau khi đăng nhập thành công
+          } else {
+            showMessage(data.message, "error");
+          }
+        } catch (error) {
+          showMessage("Lỗi kết nối đến máy chủ!", "error");
+        }
+      }
+    </script>
+  </body>
+</html>
